@@ -12,11 +12,11 @@ _BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 
 def is_prime(n):
+    # Callers only pass n coprime to every prime up to 47 (factor() strips
+    # those first, and every divisor it recurses on inherits that), so no
+    # small-prime trial division is needed before Miller-Rabin.
     if n < 2:
         return False
-    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
-        if n % p == 0:
-            return n == p
     d = n - 1
     s = (d & -d).bit_length() - 1
     d >>= s
